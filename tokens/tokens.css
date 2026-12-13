@@ -1,0 +1,108 @@
+/*
+  Design tokens: the only place raw colour, type, spacing and motion values live.
+  Components and screens use var(--token), never hex or px values directly.
+  Theme: dark, to match the respond.io app.
+*/
+:root {
+  /* Colour: surfaces */
+  --color-bg: #121317;
+  --color-surface: #1c1d22;
+  --color-surface-raised: #25262c;
+  --color-border: #2f3138;
+  --color-border-strong: #43464f;
+
+  /* Colour: text */
+  --color-text: #eceef2;
+  --color-text-muted: #9a9daa;
+  --color-text-disabled: #5d606b;
+
+  /* Colour: brand and status */
+  --color-primary: #4d7cfe;
+  --color-primary-hover: #3a68ea;
+  --color-primary-subtle: rgba(77, 124, 254, 0.16);
+  --color-on-primary: #ffffff;
+  --color-success: #2fb36b;
+  --color-success-subtle: rgba(47, 179, 107, 0.16);
+  --color-warning: #e3a33b;
+
+  /* Colour: walkthrough */
+  --color-overlay: rgba(6, 7, 10, 0.72);
+  --color-highlight: #7fa2ff;
+  --color-highlight-glow: rgba(127, 162, 255, 0.55); /* the pulse around the highlight */
+
+  /* Type */
+  --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.8125rem; /* 13px */
+  --font-size-md: 0.9375rem; /* 15px */
+  --font-size-lg: 1.125rem;  /* 18px */
+  --font-size-xl: 1.5rem;    /* 24px */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.25;
+  --line-height-body: 1.5;
+
+  /* Spacing: 4px scale */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem;    /* 16px */
+  --space-5: 1.5rem;  /* 24px */
+  --space-6: 2rem;    /* 32px */
+  --space-7: 3rem;    /* 48px */
+
+  /* Shape and depth */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+  --focus-ring: 0 0 0 3px rgba(77, 124, 254, 0.45);
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  /* Sizes: controls, icons and fixed-width panels */
+  --control-height-xs: 28px;  /* small icon buttons */
+  --control-height-sm: 32px;  /* small buttons, avatar */
+  --control-height-md: 40px;  /* default buttons, sidebar icons */
+  --icon-size-sm: 14px;
+  --icon-size-md: 16px;
+  --icon-size-lg: 20px;       /* checklist tick circle */
+  --indicator-width: 3px;     /* active bar on the sidebar */
+  --progress-height: 4px;     /* progress bar and walkthrough dots */
+  --progress-dot-width: 18px;
+  --coachmark-width: 280px;
+  --checklist-width: 340px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+
+  /* Layers */
+  --z-menu: 50;
+  --z-overlay: 100;
+  --z-coachmark: 110;
+
+  /* Layout */
+  --sidebar-width: 56px;
+  --content-max-width: 880px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

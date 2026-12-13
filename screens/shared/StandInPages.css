@@ -1,0 +1,49 @@
+/*
+  Stand-in pages: simplified copies of respond.io screens that already exist
+  (settings menu, Channels settings, Channel Catalog, empty Inbox).
+  Like AppShell, they are NOT part of the onboarding component set. They are the product
+  the components sit inside, so any prototype screen can reuse them.
+  Colour, type, spacing and borders come from tokens; a few layout widths are fixed
+  because they copy respond.io's existing layout.
+*/
+
+
+.menu {
+  position: fixed; left: calc(var(--sidebar-width) + var(--space-2)); bottom: var(--space-7); z-index: var(--z-menu);
+  width: 260px; padding: var(--space-2); background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: var(--space-1);
+}
+.menu__label { margin: var(--space-2) var(--space-3) 0; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+.page { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--content-max-width); }
+.page__title { margin: 0; font-size: var(--font-size-xl); font-weight: var(--font-weight-bold); }
+.page__desc { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.crumb { margin: 0; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+.settings { display: grid; grid-template-columns: 220px 1fr; gap: var(--space-5); }
+.settings__nav { display: flex; flex-direction: column; gap: var(--space-1); }
+.settings__group { margin: 0 0 var(--space-2) var(--space-3); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); }
+.empty { padding: var(--space-5); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-md); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.empty p { margin: 0; }
+
+
+.catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-3); }
+.catalog__card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); }
+.catalog__icon { display: grid; place-items: center; width: var(--control-height-md); height: var(--control-height-md); border-radius: var(--radius-sm); background: var(--color-primary-subtle); color: var(--color-highlight); font-weight: var(--font-weight-bold); }
+.catalog__name { margin: 0; font-weight: var(--font-weight-medium); }
+.catalog__desc { margin: 0; flex: 1; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+@media (max-width: 600px) {
+  .settings { grid-template-columns: 1fr; }
+  .settings__nav { display: none; }
+  .menu { left: calc(var(--sidebar-width) + var(--space-1)); width: 230px; }
+}
+
+.page--center { align-items: center; text-align: center; margin: var(--space-7) auto 0; max-width: 420px; }
+.empty-icon { display: grid; place-items: center; width: var(--space-7); height: var(--space-7); border-radius: var(--radius-full); background: var(--color-surface-raised); color: var(--color-text-muted); }
+.channel-card { display: flex; align-items: center; gap: var(--space-3); width: 280px; padding: var(--space-4); background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-md); }
+.channel-card .catalog__name { margin: 0; }
+.channel-card__status { margin: 0; font-size: var(--font-size-xs); color: var(--color-success); }
+
+.catalog__top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.catalog__tag { padding: 0 var(--space-2); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); color: var(--color-highlight); background: var(--color-primary-subtle); border-radius: var(--radius-full); }

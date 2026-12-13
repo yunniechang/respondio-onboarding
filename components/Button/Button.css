@@ -1,0 +1,23 @@
+.rio-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  font: inherit; font-weight: var(--font-weight-medium); line-height: var(--line-height-tight);
+  border: var(--border-width) solid transparent; border-radius: var(--radius-sm); cursor: pointer; white-space: nowrap;
+  transition: background var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+}
+.rio-btn svg { width: var(--icon-size-md); height: var(--icon-size-md); }
+.rio-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.rio-btn--md { font-size: var(--font-size-md); padding: var(--space-2) var(--space-4); min-height: var(--control-height-md); }
+.rio-btn--sm { font-size: var(--font-size-sm); padding: var(--space-1) var(--space-3); min-height: var(--control-height-sm); }
+
+.rio-btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
+.rio-btn--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.rio-btn--secondary { background: transparent; color: var(--color-text); border-color: var(--color-border-strong); }
+.rio-btn--secondary:hover:not(:disabled) { border-color: var(--color-text-muted); background: var(--color-surface-raised); }
+.rio-btn--ghost { background: transparent; color: var(--color-text-muted); }
+.rio-btn--ghost:hover:not(:disabled) { color: var(--color-text); background: var(--color-surface-raised); }
+
+.rio-btn:disabled { cursor: not-allowed; }
+.rio-btn:disabled:not(.is-loading) { background: var(--color-surface-raised); color: var(--color-text-disabled); border-color: transparent; }
+.rio-btn.is-loading { cursor: progress; opacity: 0.85; }
+.rio-btn__spinner { width: var(--icon-size-sm); height: var(--icon-size-sm); border-radius: var(--radius-full); border: var(--border-width-strong) solid currentColor; border-right-color: transparent; animation: rio-spin 0.7s linear infinite; }
+@keyframes rio-spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,23 @@
+.rio-spot { position: fixed; inset: 0; z-index: var(--z-overlay); }
+.rio-spot.is-inline { position: absolute; }
+.rio-spot__backdrop { position: absolute; inset: 0; }
+.rio-spot.is-pass { pointer-events: none; }
+.rio-spot__block { position: absolute; pointer-events: auto; }
+.rio-spot__hole.is-visual { pointer-events: none; cursor: default; }
+.rio-spot__hole {
+  position: absolute; padding: 0; background: transparent; cursor: pointer;
+  border: var(--border-width-strong) solid var(--color-highlight); border-radius: var(--radius-md);
+  box-shadow: 0 0 0 9999px var(--color-overlay); /* huge spread = dims the whole screen around the hole */
+  transition: top var(--duration-base), left var(--duration-base), width var(--duration-base), height var(--duration-base);
+  animation: rio-pulse 1.8s ease-out infinite;
+}
+.rio-spot__hole--circle { border-radius: var(--radius-full); }
+.rio-spot__hole:focus-visible { outline: none; border-color: var(--color-on-primary); }
+.rio-spot__hole.is-nudged { animation: rio-nudge 0.4s ease-in-out, rio-pulse 1.8s 0.4s ease-out infinite; }
+
+@keyframes rio-pulse {
+  0% { outline: 0 solid var(--color-highlight-glow); outline-offset: 0; }
+  100% { outline: var(--space-2) solid transparent; outline-offset: var(--border-width-strong); }
+}
+@keyframes rio-nudge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .rio-spot__hole, .rio-spot__hole.is-nudged { animation: none; } }

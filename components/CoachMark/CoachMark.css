@@ -1,0 +1,37 @@
+.rio-coach {
+  width: var(--coachmark-width); padding: var(--space-4); color: var(--color-text);
+  background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; gap: var(--space-2);
+}
+.rio-coach.is-anchored { position: fixed; z-index: var(--z-coachmark); animation: rio-coach-in var(--duration-base) ease-out; }
+@keyframes rio-coach-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Arrow */
+.rio-coach::before {
+  content: ""; position: absolute; width: var(--space-3); height: var(--space-3); background: inherit;
+  border: inherit; border-width: 0 0 var(--border-width) var(--border-width); transform: rotate(45deg);
+}
+.rio-coach--right::before { left: -7px; top: var(--arrow-offset, 50%); margin-top: -6px; }
+.rio-coach--left::before { right: -7px; top: var(--arrow-offset, 50%); margin-top: -6px; transform: rotate(225deg); }
+.rio-coach--bottom::before { top: -7px; left: var(--arrow-offset, var(--space-5)); margin-left: -6px; transform: rotate(135deg); }
+.rio-coach--top::before { bottom: -7px; left: var(--arrow-offset, var(--space-5)); margin-left: -6px; transform: rotate(-45deg); }
+.rio-coach:not(.is-anchored) { position: relative; }
+
+.rio-coach__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--icon-size-lg); }
+.rio-coach__step { font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); color: var(--color-highlight); text-transform: uppercase; letter-spacing: 0.04em; }
+.rio-coach__close { margin-left: auto; display: grid; place-items: center; padding: var(--space-1); color: var(--color-text-muted); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.rio-coach__close:hover { color: var(--color-text); background: var(--color-surface); }
+.rio-coach__title { margin: 0; font-size: var(--font-size-md); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); }
+.rio-coach__body { margin: 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.rio-coach__dots { display: flex; gap: var(--space-1); }
+.rio-coach__dots span { width: var(--progress-dot-width); height: var(--progress-height); border-radius: var(--radius-full); background: var(--color-border-strong); }
+.rio-coach__dots span.is-on { background: var(--color-highlight); }
+/* Footer: progress dots on the left, Skip on the right, in one row */
+.rio-coach__foot { display: flex; align-items: center; justify-content: space-between; min-height: var(--space-6); margin-right: calc(-1 * var(--space-2)); padding-top: var(--space-1); }
+
+.rio-coach.is-sheet::before { display: none; }
+
+/* No step counter: ✕ sits in the top-right corner, and the title leaves room for it */
+.rio-coach.has-corner-close .rio-coach__close { position: absolute; top: var(--space-3); right: var(--space-3); }
+.rio-coach.has-corner-close .rio-coach__title { padding-right: var(--space-5); }

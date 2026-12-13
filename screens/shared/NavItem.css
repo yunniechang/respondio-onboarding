@@ -1,0 +1,33 @@
+.rio-nav {
+  position: relative; display: flex; align-items: center; gap: var(--space-3);
+  font: inherit; color: var(--color-text-muted); background: transparent;
+  border: 0; border-radius: var(--radius-sm); cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+.rio-nav:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.rio-nav:hover { color: var(--color-text); background: var(--color-surface-raised); }
+.rio-nav.is-active { color: var(--color-text); background: var(--color-primary-subtle); }
+.rio-nav.is-highlighted { color: var(--color-text); background: var(--color-primary-subtle); box-shadow: 0 0 0 var(--border-width-strong) var(--color-highlight); }
+
+.rio-nav__icon { display: grid; place-items: center; }
+
+/* Sidebar icon */
+.rio-nav--icon { width: var(--control-height-md); height: var(--control-height-md); justify-content: center; }
+.rio-nav--icon.is-active::before {
+  content: ""; position: absolute; left: calc(-1 * var(--space-2)); top: var(--space-2); bottom: var(--space-2);
+  width: var(--indicator-width); border-radius: var(--radius-full); background: var(--color-primary);
+}
+.rio-nav__tip {
+  position: absolute; left: calc(100% + var(--space-2)); top: 50%; transform: translateY(-50%);
+  padding: var(--space-1) var(--space-2); font-size: var(--font-size-xs); white-space: nowrap;
+  color: var(--color-text); background: var(--color-surface-raised); border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm); opacity: 0; pointer-events: none; transition: opacity var(--duration-fast); z-index: var(--z-menu);
+}
+.rio-nav--icon:hover .rio-nav__tip, .rio-nav--icon:focus-visible .rio-nav__tip { opacity: 1; }
+
+/* Menu row */
+.rio-nav--menu { width: 100%; padding: var(--space-2) var(--space-3); text-align: left; color: var(--color-text); }
+.rio-nav--menu .rio-nav__icon { color: var(--color-text-muted); }
+.rio-nav__text { display: flex; flex-direction: column; min-width: 0; }
+.rio-nav__label { font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.rio-nav__hint { font-size: var(--font-size-xs); color: var(--color-text-muted); }

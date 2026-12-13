@@ -1,0 +1,9 @@
+node_modules
+dist
+storybook-static
+*.log
+preview
+
+# Private notes (kept on this Mac only)
+CLAUDE.md
+docs/assessment-brief.md
