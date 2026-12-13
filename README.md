@@ -130,7 +130,7 @@ I'd run an A/B test in PostHog: half of new users get the current Connect Channe
 - Every change goes in [`CHANGELOG.md`](CHANGELOG.md). That's the reference, and nobody is pinged for small changes.
 - The AI instructions ship with the package, so updating the package also updates what the AI knows.
 - **People who asked for a change** are told directly: their GitHub request closes with a link to the release.
-- **Major changes** that need action are announced to everyone affected, with steps to update. The old way keeps working, with a warning, for one more release.
+- **Major changes** that need action are posted in the team's usual channel (e.g. Slack), linking to the GitHub release with steps to update. The old way keeps working, with a warning, for one more release.
 
 **Ask for a change or a new component**
 - If the AI can't build something with the existing components, it says so instead of inventing new styles. My Task 3 test did exactly this.
