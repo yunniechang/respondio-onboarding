@@ -1,6 +1,6 @@
 # respond.io onboarding: Product Designer assessment
 
-Product Designer assessment by Yunnie.
+I redesigned how new users learn to connect a channel, built it from 4 reusable components, and showed an AI tool can build a new screen with them.
 
 - **Prototype:** https://yunniechang-respondio.vercel.app/screens/improved-step/
 - **Storybook:** https://yunniechang-respondio.vercel.app/storybook/
@@ -35,26 +35,24 @@ Product Designer assessment by Yunnie.
 
 ![The four onboarding steps, each with a different button style](evidence/issue3-4steps.jpg)
 
-### Ranking
+### Ranking, fix and measurement
+
+**Ranking**
 
 1. **Issue 1:** blocks the most important step. Users who don't learn where Channels is get stuck later.
 2. **Issue 2:** makes Issue 1 worse. Once the guide is gone, there's no safety net.
 3. **Issue 3:** hurts polish and trust, but users can still finish every step.
 
-### The issue I'm fixing: Issue 1
+**What I'm fixing: Issue 1.** Connecting a channel is where users first get value, and fixing it also softens Issue 2.
 
-Connecting a channel is where users first get value, and fixing it also softens Issue 2. My fix: **Connect channel** starts a short guided walkthrough that highlights the settings icon, then Channels, then Add Channel, then the channel cards. Users connect a channel *and* learn the path.
-
-### How I'd measure it
-
-I'd run an A/B test in PostHog: half of new users get the current Connect Channel button, and half get my guided walkthrough.
+**How I'd measure it.** I'd run an A/B test in PostHog: half of new users get the current Connect Channel button, and half get my guided walkthrough.
 
 **Events:** `channel_connected`, and `channels_page_opened` tagged by source (onboarding button or sidebar).
 
 | What I measure | What I expect with the walkthrough |
 | --- | --- |
-| % of new users who connect their first channel | About the same as today. It may drop a little, because the walkthrough adds a few steps. |
-| % of new users who open Channels through the sidebar, not the onboarding button | **Higher than today.** This shows users have learned where Channels is. |
+| % of new users who connect their first channel within 7 days | About the same as today. It may drop a little, because the walkthrough adds a few steps. |
+| % of new users who open Channels through the sidebar, not the onboarding button, within 7 days | **Higher than today.** This shows users have learned where Channels is. |
 
 **The fix works if** more users find Channels through the sidebar on their own, and about the same number of users still connect their first channel.
 
@@ -67,31 +65,31 @@ I'd run an A/B test in PostHog: half of new users get the current Connect Channe
 | ![Before: Connect Channel jumps straight to the Channel Catalog](evidence/issue1.gif) | ![After: Connect channel starts a walkthrough through Settings, Channels and Add Channel, then connects Instagram](evidence/task2-demo.gif) |
 | The button jumps straight to the catalog. Users never see where Channels lives. | A 4-step walkthrough: Settings → Channels → Add Channel → pick an app. |
 
-### 1. A guide that stays with you
+### A guide that stays with you
 
 ![The Get started checklist floating in the corner of an empty Inbox](evidence/task2-1-checklist.png)
 
 - The "Get started" checklist floats in the corner of every page, so the guide can't get lost. This also helps with Issue 2.
-- It floats rather than sitting in a side panel, which would squeeze the Inbox's 3 columns. *Trade-off:* it covers a corner, so it can shrink to a small pill. There's no way to close it for good.
+- It floats rather than sitting in a side panel, which would squeeze the Inbox's 3 columns. *Trade-off:* it covers a corner, so it can shrink to a small pill. There's no close-forever button, so it can't get lost (Issue 2).
 - Every step uses the same buttons: one blue action and an optional video link. This also helps with Issue 3.
 
-### 2. The walkthrough shows where to click
+### The walkthrough shows where to click
 
 ![Step 2 of the walkthrough: the screen is dimmed and Channels is highlighted in the settings menu](evidence/task2-2-walkthrough.png)
 
 - "Connect channel" dims the screen and highlights each place in turn: the settings icon, then Channels, then Add Channel.
 - Users click the real item, not a "Next" button, so the path sticks. *Trade-off:* a few more clicks.
-- The highlight pulses to draw the eye. It stays still for users who have reduced motion turned on. *Trade-off:* the pulse can feel busy. I tried pulsing twice and then stopping, but the constant pulse was clearer.
+- The highlight pulses to draw the eye. It stays still for users who have reduced motion turned on. *Trade-off:* the pulse can feel busy.
 - "Skip ahead" is for people who already know the way. ✕ stops the walkthrough. *Trade-off:* people who skip learn less of the path.
 
-### 3. Pick an app
+### Pick an app
 
 ![Step 4: the channel cards are highlighted, with Popular tags on WhatsApp, Instagram and Website Chat](evidence/task2-3-pick-app.png)
 
 - "Popular" tags make the first choice easy.
 - "Skip ahead" also lands here, with a hint, rather than on a bare page. Dropping users on a bare page is the problem I'm fixing.
 
-### 4. Done, and you know the way
+### Done, and you know the way
 
 ![The Channels page with Instagram connected, and the checklist showing step 1 ticked](evidence/task2-4-done.png)
 
@@ -115,27 +113,31 @@ I'd run an A/B test in PostHog: half of new users get the current Connect Channe
 
 ## Task 3 · Make it reusable
 
+I wrote a guide for AI tools and people, then gave it to Claude Code with one prompt and a screen recording. It built onboarding step 2, "Set up Lifecycle stages", using only my components and tokens. I only had to correct where it lived.
+
+![The second screen: the Lifecycle stages page highlighted, with a coach mark on Add stage](evidence/task3-second-screen.png)
+
 - **Component guide:** [`docs/components.md`](docs/components.md)
-- **Second screen** (step 2, "Set up Lifecycle stages"): https://yunniechang-respondio.vercel.app/screens/second-screen/
 - **Prompt and corrections:** [`docs/prompt.md`](docs/prompt.md)
 
-### How another team would use the components
+### Start using the components
 
-**Start using them**
-- The components and tokens live on GitHub, published as one package that teams install.
-- The package includes the AI instructions ([`docs/components.md`](docs/components.md), plus an [`AGENTS.md`](AGENTS.md) rules file that points to it). Once installed, any AI tool the team uses (Claude Code, Cursor, Copilot) builds with these components by default.
-- Storybook is the visual reference for designers and developers. In future, its MCP server could let AI tools look up components directly.
+- I'd publish the components and tokens on GitHub as one package that teams install.
+- The package would include the AI instructions ([`docs/components.md`](docs/components.md), plus an [`AGENTS.md`](AGENTS.md) rules file that points to it). Any AI tool a team uses (Claude Code, Cursor, Copilot) then builds with these components by default.
+- Storybook is the visual reference for designers and developers. Later, its MCP server could let AI tools look up components directly.
 
-**Get updates**
+### Get updates
+
 - Every change goes in [`CHANGELOG.md`](CHANGELOG.md). That's the reference, and nobody is pinged for small changes.
 - The AI instructions ship with the package, so updating the package also updates what the AI knows.
-- **People who asked for a change** are told directly: their GitHub request closes with a link to the release.
+- **People who asked for a change** hear back directly: their GitHub request closes with a link to the release.
 - **Major changes** that need action are posted in the team's usual channel (e.g. Slack), linking to the GitHub release with steps to update. The old way keeps working, with a warning, for one more release.
 
-**Ask for a change or a new component**
+### Ask for a change or a new component
+
 - If the AI can't build something with the existing components, it says so instead of inventing new styles. My Task 3 test did exactly this.
-- Then the team checks whether existing components can already do it. If not, they open a GitHub request form ("Change a component" or "New component").
-- Requests are reviewed weekly. A new component is added only when more than one team needs it.
+- The team first checks whether existing components can already do it. If not, they open a GitHub request form ("Change a component" or "Request a new component").
+- I'd review requests weekly, and add a new component only when more than one team needs it.
 
 ## Run it locally
 
