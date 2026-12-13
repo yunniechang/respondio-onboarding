@@ -2,8 +2,8 @@
 
 Product Designer assessment by Yunnie.
 
-- **Prototype:** https://respondio-onboarding.vercel.app/screens/improved-step/
-- **Storybook:** https://respondio-onboarding.vercel.app/storybook/
+- **Prototype:** https://yunniechang-respondio.vercel.app/screens/improved-step/
+- **Storybook:** https://yunniechang-respondio.vercel.app/storybook/
 
 ## Task 1 · Find the problem
 
