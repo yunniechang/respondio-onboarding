@@ -4,7 +4,7 @@
   display: flex; flex-direction: column; overflow: hidden; animation: rio-check-in var(--duration-base) ease-out;
 }
 .rio-check.is-fixed, .rio-check-pill.is-fixed { position: fixed; right: var(--space-5); bottom: var(--space-5); z-index: var(--z-menu); }
-@keyframes rio-check-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rio-check-in { from { opacity: 0; transform: translateY(var(--space-2)); } to { opacity: 1; transform: none; } }
 
 .rio-check__head { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) var(--space-4) var(--space-3); border-bottom: var(--border-width) solid var(--color-border); }
 .rio-check__titlerow { display: flex; align-items: center; justify-content: space-between; }

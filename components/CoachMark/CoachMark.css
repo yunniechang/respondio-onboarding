@@ -11,11 +11,14 @@
 .rio-coach::before {
   content: ""; position: absolute; width: var(--space-3); height: var(--space-3); background: inherit;
   border: inherit; border-width: 0 0 var(--border-width) var(--border-width); transform: rotate(45deg);
+  /* Half the arrow sits outside the card, plus the border, so it lines up with the card's edge. */
+  --arrow-half: calc(var(--space-3) / -2);
+  --arrow-out: calc(var(--arrow-half) - var(--border-width));
 }
-.rio-coach--right::before { left: -7px; top: var(--arrow-offset, 50%); margin-top: -6px; }
-.rio-coach--left::before { right: -7px; top: var(--arrow-offset, 50%); margin-top: -6px; transform: rotate(225deg); }
-.rio-coach--bottom::before { top: -7px; left: var(--arrow-offset, var(--space-5)); margin-left: -6px; transform: rotate(135deg); }
-.rio-coach--top::before { bottom: -7px; left: var(--arrow-offset, var(--space-5)); margin-left: -6px; transform: rotate(-45deg); }
+.rio-coach--right::before { left: var(--arrow-out); top: var(--arrow-offset, 50%); margin-top: var(--arrow-half); }
+.rio-coach--left::before { right: var(--arrow-out); top: var(--arrow-offset, 50%); margin-top: var(--arrow-half); transform: rotate(225deg); }
+.rio-coach--bottom::before { top: var(--arrow-out); left: var(--arrow-offset, var(--space-5)); margin-left: var(--arrow-half); transform: rotate(135deg); }
+.rio-coach--top::before { bottom: var(--arrow-out); left: var(--arrow-offset, var(--space-5)); margin-left: var(--arrow-half); transform: rotate(-45deg); }
 .rio-coach:not(.is-anchored) { position: relative; }
 
 .rio-coach__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--icon-size-lg); }

@@ -4,6 +4,7 @@ Product Designer assessment by Yunnie.
 
 - **Prototype:** https://yunniechang-respondio.vercel.app/screens/improved-step/
 - **Storybook:** https://yunniechang-respondio.vercel.app/storybook/
+- **Second screen (Task 3):** https://yunniechang-respondio.vercel.app/screens/second-screen/
 
 ## Task 1 · Find the problem
 
