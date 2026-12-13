@@ -2,7 +2,7 @@
 
 How to build a new screen with this component set, without asking anyone. It's written for designers, engineers and AI coding tools.
 
-- **See every component live:** Storybook (`npm run storybook`, or the live link in the README).
+- **See every component live:** [Storybook](https://yunniechang-respondio.vercel.app/storybook/) (or run `npm run storybook`). This guide has the rules and props in text, so AI tools can read them. Storybook shows how each one looks and behaves.
 - **Code:** `components/` (the components), `tokens/tokens.css` (the tokens), `screens/` (screens built from them).
 
 ---
@@ -13,7 +13,7 @@ How to build a new screen with this component set, without asking anyone. It's w
 2. **No new CSS.** Don't add `.css` files, `<style>` blocks or `style={{ … }}` props for colour, type, spacing, size, border, radius or shadow. If a screen needs something the components and stand-ins can't do, stop and ask for a new component (see the README, Task 3).
 3. **Tokens only.** If you ever do need a value, use a token from `tokens/tokens.css` (`var(--space-4)`), never a raw value (`16px`, `#4d7cfe`).
    - Spacing: `--space-1` 4 · `--space-2` 8 · `--space-3` 12 · `--space-4` 16 · `--space-5` 24 · `--space-6` 32 · `--space-7` 48
-   - Colour: `--color-primary` for the one main action, `--color-success` for "done" only, `--color-text-muted` for secondary text. Full list: the Tokens page in Storybook.
+   - Colour: `--color-primary` for the one main action, `--color-success` for "done" only, `--color-text-muted` for secondary text. Full list: the [Tokens page in Storybook](https://yunniechang-respondio.vercel.app/storybook/?path=/docs/foundations-tokens--docs).
 4. **One primary button per area.** Every other action is `secondary` or `ghost`.
 5. **Writing:** sentence case ("Invite teammates", not "Invite Teammates"). Button labels and step titles start with a verb and name the result ("Connect channel", not "Channels").
 6. **The product around the onboarding is a stand-in.** Use the stand-ins below for respond.io's existing UI (app frame, sidebar, settings pages). Don't restyle them.
@@ -29,6 +29,8 @@ import { Button, OnboardingChecklist, Spotlight, CoachMark, useTargetRect, Icon 
 Importing from `components/index.js` also loads the tokens.
 
 ### Button
+
+[See it in Storybook](https://yunniechang-respondio.vercel.app/storybook/?path=/docs/components-button--docs)
 
 Triggers an action.
 
@@ -53,6 +55,8 @@ Triggers an action.
 ```
 
 ### OnboardingChecklist
+
+[See it in Storybook](https://yunniechang-respondio.vercel.app/storybook/?path=/docs/components-onboardingchecklist--docs)
 
 The floating "Get started" guide. It stays in the bottom-right corner on every page and shrinks to a small progress pill. There's no way to close it for good.
 
@@ -102,6 +106,8 @@ Each step:
 
 ### Spotlight
 
+[See it in Storybook](https://yunniechang-respondio.vercel.app/storybook/?path=/docs/components-spotlight--docs)
+
 Dims the whole screen and cuts a hole around one element, so the user knows exactly where to click. Clicking outside the hole makes the highlight pulse.
 
 - **Use for:** each step of a walkthrough, always together with a `CoachMark`.
@@ -128,6 +134,8 @@ const rect = useTargetRect(targetRef, tour === 1);
 ```
 
 ### CoachMark
+
+[See it in Storybook](https://yunniechang-respondio.vercel.app/storybook/?path=/docs/components-coachmark--docs)
 
 The tooltip that explains one walkthrough step. It sits next to the highlighted element. On screens under 600px wide it becomes a card at the top or bottom of the screen.
 
