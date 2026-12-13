@@ -1,4 +1,6 @@
-# Product Designer assessment: respond.io onboarding, by Yunnie Chang
+# Product Designer assessment: respond.io onboarding
+
+By Yunnie Chang
 
 - **Prototype:** https://yunniechang-respondio.vercel.app/screens/improved-step/
 - **Storybook:** https://yunniechang-respondio.vercel.app/storybook/
