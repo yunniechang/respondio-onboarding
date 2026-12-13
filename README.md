@@ -114,13 +114,30 @@ I'd run an A/B test in PostHog: half of new users get the current Connect Channe
 
 ## Task 3 · Make it reusable
 
-[TO DO: links to docs/components.md and docs/prompt.md; how other teams adopt, update and request components.]
+- **Component guide:** [`docs/components.md`](docs/components.md)
+- **Second screen** (step 2, "Set up Lifecycle stages"): https://yunniechang-respondio.vercel.app/screens/second-screen/
+- **Prompt and corrections:** [`docs/prompt.md`](docs/prompt.md)
+
+### How another team would use the components
+
+**Start using them**
+- Browse Storybook, then read [`docs/components.md`](docs/components.md).
+- Install the components and tokens as one package and import them, e.g. `import { Button } from '@respondio/onboarding-ui'`. *(Here they live in this repo. In a real team I'd publish them as a package.)*
+
+**Get updates**
+- Every change is listed in [`CHANGELOG.md`](CHANGELOG.md) with a version number: **patch** = a fix, **minor** = something new, **major** = a breaking change, with steps to update.
+- Storybook redeploys on every change, so it always shows the latest version.
+
+**Ask for a change or a new component**
+- Open a GitHub issue using a form: **Change a component** or **Request a new component**.
+- The design team reviews requests weekly. A new component is only added when more than one team needs it.
 
 ## Run it locally
 
 ```bash
 npm install
 npm run dev         # prototype at http://localhost:5173/screens/improved-step/
+                    # second screen at http://localhost:5173/screens/second-screen/
 npm run storybook   # Storybook at http://localhost:6006
 npm run build       # builds prototype + Storybook into dist/ (what Vercel serves)
 ```

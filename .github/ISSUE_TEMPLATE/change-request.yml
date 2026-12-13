@@ -1,0 +1,41 @@
+name: Change a component
+description: Ask for a change to an existing component or token.
+title: "[Change] "
+labels: ["component change"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Which component or token?
+      options:
+        - Button
+        - CoachMark
+        - OnboardingChecklist
+        - Spotlight
+        - Tokens
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need, and why?
+      description: Describe the problem on your screen, not the solution. A screenshot helps.
+      placeholder: "On the Lifecycle screen, the coach mark can't sit next to a tall highlighted area."
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try with the existing components?
+      description: Check Storybook first. It might already be possible.
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: How urgent is it?
+      options:
+        - Blocking a release
+        - Needed this month
+        - Nice to have
+    validations:
+      required: true

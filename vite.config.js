@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         home: resolve(__dirname, 'index.html'),
         improved: resolve(__dirname, 'screens/improved-step/index.html'),
+        second: resolve(__dirname, 'screens/second-screen/index.html'),
       },
     },
   },

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Browse the components in Storybook
+    url: https://yunniechang-respondio.vercel.app/storybook/
+    about: Check whether a component already does what you need.
