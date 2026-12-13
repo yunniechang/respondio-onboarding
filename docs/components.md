@@ -202,6 +202,7 @@ These copy parts of respond.io that already exist. They are **not** part of the 
 | `empty` | Dashed "nothing here yet" box |
 | `catalog`, `catalog__card`, `catalog__top`, `catalog__icon`, `catalog__name`, `catalog__desc`, `catalog__tag` | A grid of cards with an icon, name, description, optional tag and a button |
 | `channel-card`, `channel-card__status` | One row card with an icon and a green status line |
+| `shell__banner-actions` | A row of buttons side by side, e.g. "Add stage" and "Save" in a section header (from `AppShell.css`) |
 
 ---
 

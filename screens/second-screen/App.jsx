@@ -73,7 +73,7 @@ export function App() {
   };
   const targetRef = tour ? targets[flow][tour] : null;
   const rect = useTargetRect(targetRef, Boolean(tour));
-  // The stages area is too tall to sit a coach mark beside it, so on that step it points at "Add stage" instead, below it.
+  // The stages area is too tall to sit a coach mark beside it, so on that step it points at "Add stage" instead, into the free space beside the stage cards.
   const pointsAtAddStage = flow === 'lifecycle' && tour === 4;
   const addStageRect = useTargetRect(addStageRef, pointsAtAddStage);
   const coachRect = pointsAtAddStage ? addStageRect : rect;
@@ -312,7 +312,12 @@ export function App() {
             <div className="page" ref={stagesRef}>
               <div className="catalog__top">
                 <p className="catalog__name">Lifecycle stages</p>
-                <Button size="sm" loading={saving} disabled={!unsaved} onClick={saveStages}>Save</Button>
+                <span className="shell__banner-actions">
+                  <Button ref={addStageRef} variant="secondary" size="sm" icon={<Icon.Plus />} disabled={!nextSuggestion || saving} onClick={addStage}>
+                    Add stage
+                  </Button>
+                  <Button size="sm" loading={saving} disabled={!unsaved} onClick={saveStages}>Save</Button>
+                </span>
               </div>
               {stages.map((s, i) => {
                 const isNew = !savedStages.some((st) => st.id === s.id);
@@ -328,12 +333,6 @@ export function App() {
                   </div>
                 );
               })}
-              {/* Like respond.io: "Add stage" sits under the list. */}
-              <div>
-                <Button ref={addStageRef} variant="secondary" size="sm" icon={<Icon.Plus />} disabled={!nextSuggestion || saving} onClick={addStage}>
-                  Add stage
-                </Button>
-              </div>
             </div>
           </div>
         </div>
