@@ -1,10 +1,10 @@
-# Product Designer assessment: respond.io onboarding
-
-By Yunnie Chang
+# Product Designer assessment: respond.io onboarding<br><sub>By Yunnie Chang</sub>
 
 - **Prototype:** https://yunniechang-respondio.vercel.app/screens/improved-step/
 - **Storybook:** https://yunniechang-respondio.vercel.app/storybook/
 - **Second screen (Task 3):** https://yunniechang-respondio.vercel.app/screens/second-screen/
+
+<br>
 
 ## Task 1 · Find the problem
 
@@ -48,6 +48,8 @@ By Yunnie Chang
 | % who open Channels from the sidebar | **Higher.** It means they learned where it is. |
 
 **It worked if** sidebar visits go up and channel connections stay about the same.
+
+<br>
 
 ## Task 2 · Build the improvement
 
@@ -103,6 +105,8 @@ By Yunnie Chang
 ### What I'd do next
 
 - Audit the "1-min video": does it pull people off the page, and is it up to date? Then find where it fits best, e.g. a floating player or a short clip in each coach mark.
+
+<br>
 
 ## Task 3 · Make it reusable
 
