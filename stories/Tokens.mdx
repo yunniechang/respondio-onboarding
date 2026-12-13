@@ -2,17 +2,135 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 <Meta title="Foundations/Tokens" />
 
+{/* Values are read live from tokens/tokens.css, so this page can't go out of date. */}
+
+export const value = (name) => {
+  if (typeof window === 'undefined') return '';
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  // Show rem values in px too (1rem = 16px), since designers think in px.
+  return v.endsWith('rem') ? `${v} · ${parseFloat(v) * 16}px` : v;
+};
+
+export const cell = { padding: '8px 12px', borderBottom: '1px solid #e6e8eb', textAlign: 'left', verticalAlign: 'middle', fontSize: 14 };
+export const code = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 13 };
+export const note = { color: '#6b7280', fontSize: 13 };
+
+export const Table = ({ head, children }) => (
+  <table style={{ borderCollapse: 'collapse', width: '100%', margin: '8px 0 32px', display: 'table' }}>
+    <thead><tr>{head.map((h, i) => <th key={i} style={{ ...cell, color: '#6b7280', fontWeight: 500, background: 'none' }}>{h}</th>)}</tr></thead>
+    <tbody>{children}</tbody>
+  </table>
+);
+
+export const Colors = ({ names }) => (
+  <Table head={['', 'Token', 'Value']}>
+    {names.map(([name, use]) => (
+      <tr key={name} style={{ background: 'none' }}>
+        <td style={{ ...cell, width: 56 }}>
+          <div style={{ width: 40, height: 40, borderRadius: 8, background: `var(${name})`, border: '1px solid #d9dce1' }} />
+        </td>
+        <td style={cell}><span style={code}>{name}</span><div style={note}>{use}</div></td>
+        <td style={{ ...cell, ...code, color: '#6b7280' }}>{value(name)}</td>
+      </tr>
+    ))}
+  </Table>
+);
+
+export const Sizes = ({ names, show = 'bar' }) => (
+  <Table head={['Token', 'Value', 'Preview']}>
+    {names.map(([name, use]) => (
+      <tr key={name} style={{ background: 'none' }}>
+        <td style={cell}><span style={code}>{name}</span>{use && <div style={note}>{use}</div>}</td>
+        <td style={{ ...cell, ...code, color: '#6b7280', width: 200 }}>{value(name)}</td>
+        <td style={{ ...cell, width: '40%' }}>
+          {show === 'bar' && <div style={{ width: `var(${name})`, height: 12, background: '#4d7cfe', borderRadius: 2 }} />}
+          {show === 'text' && <span style={{ fontSize: `var(${name})`, fontFamily: 'var(--font-family)', color: '#111' }}>Connect a channel</span>}
+          {show === 'radius' && <div style={{ width: 56, height: 40, background: '#e6ecff', border: '1px solid #4d7cfe', borderRadius: `var(${name})` }} />}
+          {show === 'shadow' && <div style={{ width: 80, height: 40, margin: '8px 0', background: '#fff', borderRadius: 8, boxShadow: `var(${name})` }} />}
+        </td>
+      </tr>
+    ))}
+  </Table>
+);
+
 # Design tokens
 
-All values live in `tokens/tokens.css` as CSS variables. Components and screens only use `var(--token)`.
+Tokens are named values for colour, size and spacing. They all live in `tokens/tokens.css`. Components and screens only use `var(--token)`, never a raw colour or pixel value, so changing a token updates everything that uses it.
 
-| Group | Tokens |
-|---|---|
-| Surfaces | `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-border`, `--color-border-strong` |
-| Text | `--color-text`, `--color-text-muted`, `--color-text-disabled` |
-| Brand & status | `--color-primary`, `--color-primary-hover`, `--color-primary-subtle`, `--color-success`, `--color-success-subtle` |
-| Walkthrough | `--color-overlay`, `--color-highlight`, `--color-highlight-glow` |
-| Type | `--font-size-xs` 12 · `sm` 13 · `md` 15 · `lg` 18 · `xl` 24 |
-| Spacing | `--space-1` 4 · `2` 8 · `3` 12 · `4` 16 · `5` 24 · `6` 32 · `7` 48 |
-| Shape | `--radius-sm` / `md` / `lg` / `full`, `--shadow-md` / `lg`, `--focus-ring`, `--border-width` 1 · `--border-width-strong` 2 |
-| Sizes | `--control-height-xs` 28 · `sm` 32 · `md` 40, `--icon-size-sm` 14 · `md` 16 · `lg` 20, `--progress-height` 4, `--progress-dot-width` 18, `--indicator-width` 3, `--coachmark-width` 280, `--checklist-width` 340 |
+## Colour
+
+### Surfaces
+
+<Colors names={[
+  ['--color-bg', 'Page background'],
+  ['--color-surface', 'Cards, menus, sidebar'],
+  ['--color-surface-raised', 'Hover and selected rows, coach marks'],
+  ['--color-border', 'Default borders'],
+  ['--color-border-strong', 'Outlined buttons, empty tick circles'],
+]} />
+
+### Text
+
+<Colors names={[
+  ['--color-text', 'Main text'],
+  ['--color-text-muted', 'Descriptions and hints'],
+  ['--color-text-disabled', 'Disabled text, done steps'],
+]} />
+
+### Brand and status
+
+<Colors names={[
+  ['--color-primary', 'The one main action'],
+  ['--color-primary-hover', 'Main action on hover'],
+  ['--color-primary-subtle', 'Selected and highlighted backgrounds'],
+  ['--color-on-primary', 'Text on the main action'],
+  ['--color-success', 'Done only'],
+  ['--color-success-subtle', 'Success message background'],
+  ['--color-warning', 'Warnings'],
+]} />
+
+### Walkthrough
+
+<Colors names={[
+  ['--color-overlay', 'Dims the screen behind a spotlight'],
+  ['--color-highlight', 'Ring around the highlighted element'],
+  ['--color-highlight-glow', 'The pulse around the ring'],
+]} />
+
+## Type
+
+<Sizes show="text" names={[
+  ['--font-size-xs', 'Labels, step counter'],
+  ['--font-size-sm', 'Body text in cards'],
+  ['--font-size-md', 'Default'],
+  ['--font-size-lg', 'Card titles'],
+  ['--font-size-xl', 'Page titles'],
+]} />
+
+## Spacing
+
+<Sizes names={[
+  ['--space-1'], ['--space-2'], ['--space-3'], ['--space-4'], ['--space-5'], ['--space-6'], ['--space-7'],
+]} />
+
+## Sizes
+
+<Sizes names={[
+  ['--control-height-xs', 'Small icon buttons'],
+  ['--control-height-sm', 'Small buttons, avatar'],
+  ['--control-height-md', 'Default buttons, sidebar icons'],
+  ['--icon-size-sm'], ['--icon-size-md'], ['--icon-size-lg', 'Checklist tick circle'],
+  ['--progress-height', 'Progress bar and walkthrough dots'],
+  ['--progress-dot-width'],
+  ['--indicator-width', 'Active bar on the sidebar'],
+  ['--coachmark-width'],
+  ['--checklist-width'],
+]} />
+
+## Shape
+
+<Sizes show="radius" names={[['--radius-sm'], ['--radius-md'], ['--radius-lg'], ['--radius-full']]} />
+
+<Sizes show="shadow" names={[['--shadow-md', 'Menus, cards'], ['--shadow-lg', 'Coach marks, checklist'], ['--focus-ring', 'Keyboard focus']]} />
+
+<Sizes names={[['--border-width', 'Default borders'], ['--border-width-strong', 'Highlight ring, empty tick circles']]} />
