@@ -122,16 +122,20 @@ I'd run an A/B test in PostHog: half of new users get the current Connect Channe
 ### How another team would use the components
 
 **Start using them**
-- Browse Storybook, then read [`docs/components.md`](docs/components.md).
-- Install the components and tokens as one package and import them, e.g. `import { Button } from '@respondio/onboarding-ui'`. *(Here they live in this repo. In a real team I'd publish them as a package.)*
+- The components and tokens live on GitHub, published as one package that teams install.
+- The package includes the AI instructions ([`docs/components.md`](docs/components.md), plus an [`AGENTS.md`](AGENTS.md) rules file that points to it). Once installed, any AI tool the team uses (Claude Code, Cursor, Copilot) builds with these components by default.
+- Storybook is the visual reference for designers and developers. In future, its MCP server could let AI tools look up components directly.
 
 **Get updates**
-- Every change is listed in [`CHANGELOG.md`](CHANGELOG.md) with a version number: **patch** = a fix, **minor** = something new, **major** = a breaking change, with steps to update.
-- Storybook redeploys on every change, so it always shows the latest version.
+- Every change goes in [`CHANGELOG.md`](CHANGELOG.md). That's the reference, and nobody is pinged for small changes.
+- The AI instructions ship with the package, so updating the package also updates what the AI knows.
+- **People who asked for a change** are told directly: their GitHub request closes with a link to the release.
+- **Major changes** that need action are announced to everyone affected, with steps to update. The old way keeps working, with a warning, for one more release.
 
 **Ask for a change or a new component**
-- Open a GitHub issue using a form: **Change a component** or **Request a new component**.
-- The design team reviews requests weekly. A new component is only added when more than one team needs it.
+- If the AI can't build something with the existing components, it says so instead of inventing new styles. My Task 3 test did exactly this.
+- Then the team checks whether existing components can already do it. If not, they open a GitHub request form ("Change a component" or "New component").
+- Requests are reviewed weekly. A new component is added only when more than one team needs it.
 
 ## Run it locally
 
